@@ -1,103 +1,151 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+
+export default function DarkLandingPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-black text-slate-200 font-sans">
+      {/* Background glow + noise */}
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-[#0ea5a4] to-[#7c3aed] opacity-10 blur-3xl animate-slowFloat"></div>
+        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-[#06b6d4] to-[#8b5cf6] opacity-8 blur-3xl animate-slowFloatReverse"></div>
+        <div className="absolute inset-0 bg-[url('/patterns/noise.png')] opacity-5 pointer-events-none"></div>
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Nav */}
+      <header className="sticky top-0 z-40 backdrop-blur-sm bg-black/30 border-b border-slate-800">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-gradient-to-tr from-[#06b6d4] to-[#7c3aed] flex items-center justify-center text-black font-semibold">DV</div>
+            <div>
+              <div className="text-sm font-semibold">DarkVault</div>
+              <div className="text-xs text-slate-400 -mt-0.5">Cyber Aesthetic</div>
+            </div>
+          </div>
+
+          <nav aria-label="Main" className="hidden sm:flex gap-6 items-center text-sm">
+            <a href="#about" className="hover:text-white link-underline">About</a>
+            <a href="#features" className="hover:text-white link-underline">Features</a>
+            <a href="#contact" className="hover:text-white link-underline">Contact</a>
+            <button className="ml-3 px-3 py-1 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#7c3aed] text-black text-sm font-medium hover:brightness-95 transition">Get Started</button>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-12">
+        <div className="flex-1">
+          <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] to-[#7c3aed]">
+            DarkVault — Neon Cyber UI
+          </h1>
+
+          <p className="mt-6 text-lg text-slate-300 max-w-prose">
+            A moody, cyberpunk inspired landing page design. Clean CTA, neon accents, and a modern dark aesthetic for portfolios, product landing pages, or creative showcases.
+          </p>
+
+          <div className="mt-8 flex gap-3 items-center">
+            <a href="#features" className="inline-block px-5 py-3 rounded-lg bg-[#0ea5a4] text-black font-semibold shadow hover:scale-[1.02] transition">Explore</a>
+            <button className="px-5 py-3 rounded-lg border border-slate-700 text-slate-300 hover:bg-white/3 transition">Live Demo</button>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="card-ghost">
+              <div className="text-xs text-slate-400">Uptime</div>
+              <div className="font-mono font-semibold">99.99%</div>
+            </div>
+            <div className="card-ghost">
+              <div className="text-xs text-slate-400">Latency</div>
+              <div className="font-mono font-semibold">34ms</div>
+            </div>
+            <div className="card-ghost">
+              <div className="text-xs text-slate-400">Encrypted</div>
+              <div className="font-mono font-semibold">AES-256</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full lg:w-1/2">
+          <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-black/60 to-white/2 p-6 shadow-lg">
+            <div className="mb-4 text-xs text-slate-400">Live Console</div>
+            <div className="bg-[#071122] rounded-md p-4 font-mono text-sm leading-relaxed text-[#cbd5e1] h-56 overflow-auto">
+              <code>
+                <p className="text-[#60a5fa]"> system.init()</p>
+                <p> connecting to vault...</p>
+                <p className="text-[#34d399]">✔ connection established</p>
+                <p> fetching assets...</p>
+                <p className="text-[#fca5a5]">! warning: outdated certificate</p>
+                <p> deploying neon-ui theme</p>
+                <p className="text-[#34d399]">✔ done</p>
+                <p>&nbsp;</p>
+                <p className="text-slate-400">Tip: press <span className="bg-slate-800 px-1 rounded">Ctrl</span> + <span className="bg-slate-800 px-1 rounded">K</span> to quick search.</p>
+              </code>
+            </div>
+            <div className="mt-4 flex gap-3">
+              <button className="px-3 py-2 rounded-md bg-[#7c3aed] text-black font-medium">Open Vault</button>
+              <button className="px-3 py-2 rounded-md border border-slate-700 text-slate-300">Docs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="max-w-6xl mx-auto px-6 py-12">
+        <h2 className="text-2xl font-bold text-slate-100 mb-6">Features</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="feature-card">
+            <div className="text-xl font-semibold text-[#7c3aed]">Neon UI</div>
+            <p className="text-slate-400 mt-2">Vibrant gradients with subtle glow and smooth interactions.</p>
+          </div>
+          <div className="feature-card">
+            <div className="text-xl font-semibold text-[#06b6d4]">Console Style</div>
+            <p className="text-slate-400 mt-2">Monospaced console blocks for logs, terminal look and feel.</p>
+          </div>
+          <div className="feature-card">
+            <div className="text-xl font-semibold text-[#f97316]">Micro Animations</div>
+            <p className="text-slate-400 mt-2">Soft hover and motion for modern UX.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* About / Contact */}
+      <section id="about" className="max-w-6xl mx-auto px-6 py-12">
+        <div className="grid gap-6 sm:grid-cols-2 items-center">
+          <div>
+            <h3 className="text-xl font-bold">About DarkVault</h3>
+            <p className="mt-3 text-slate-400">
+              DarkVault is a design motif — an aesthetic you can use to launch portfolios, product pages, or themes with a cyberpunk, neon style.
+            </p>
+            <ul className="mt-4 space-y-2 text-slate-400">
+              <li>• Modern gradients & neon accents</li>
+              <li>• Accessible contrast and keyboard-friendly UI</li>
+              <li>• Tailwind-first styling — easy to customize</li>
+            </ul>
+          </div>
+
+          <form id="contact" className="bg-[#071122] p-6 rounded-xl border border-slate-800">
+            <label className="text-sm text-slate-400">Your email</label>
+            <input className="w-full mt-2 p-2 rounded bg-transparent border border-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#06b6d4]" placeholder="you@example.com" />
+            <label className="text-sm text-slate-400 mt-4 block">Message</label>
+            <textarea className="w-full mt-2 p-2 rounded bg-transparent border border-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]" rows={4} placeholder="Say hi..."></textarea>
+            <div className="mt-4 flex gap-3">
+              <button type="button" className="px-4 py-2 rounded bg-[#06b6d4] text-black font-semibold">Send</button>
+              <button type="reset" className="px-4 py-2 rounded border border-slate-700 text-slate-300">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-12 border-t border-slate-800 py-8">
+        <div className="max-w-6xl mx-auto px-6 text-sm text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div>© {new Date().getFullYear()} DarkVault. All rights reserved.</div>
+          <div className="flex gap-4">
+            <a className="text-slate-400 hover:text-white">Twitter</a>
+            <a className="text-slate-400 hover:text-white">GitHub</a>
+            <a className="text-slate-400 hover:text-white">Docs</a>
+          </div>
+        </div>
       </footer>
-    </div>
+    </main>
   );
 }
